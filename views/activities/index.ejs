@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-800">Riwayat Aktivitas</h2>
+    <p class="text-gray-500">Log deteksi wajah oleh sistem keamanan</p>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+                <tr>
+                    <th class="px-6 py-4">Foto Scan</th>
+                    <th class="px-6 py-4">Nama / Status</th>
+                    <th class="px-6 py-4">Waktu</th>
+                    <th class="px-6 py-4">Tanggal</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+                <% activities.forEach(activity => { %>
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4">
+                        <div class="w-16 h-12 rounded bg-gray-100 overflow-hidden">
+                            <img src="<%= activity.photo_path %>" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/150?text=Scan'">
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-gray-800"><%= activity.face_name || 'Tidak Dikenal' %></span>
+                            <span class="text-xs <%= activity.status === 'Recognized' ? 'text-green-600' : 'text-red-600' %> font-medium">
+                                <%= activity.status %>
+                            </span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600">
+                        <%= new Date(activity.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) %>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-500">
+                        <%= new Date(activity.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+                    </td>
+                </tr>
+                <% }) %>
+                <% if (activities.length === 0) { %>
+                <tr>
+                    <td colspan="4" class="px-6 py-12 text-center text-gray-400">Belum ada data aktivitas.</td>
+                </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
